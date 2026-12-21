@@ -9,14 +9,14 @@ const byTopic = allTopics.map((t) => [t, lor.filter((q) => q.topics.includes(t.s
 <Base title="Every AQA A-level Environmental Science nine-mark question, by topic, with a timed tool" description="All the nine-mark extended response questions set on AQA Environmental Science (7447), grouped by topic, with a timed practice tool that reveals the mark scheme's levels and indicative content." context="nine-mark-questions" leadLine="Stuck at Level 2 on the nine-markers? Message us.">
   <h1>Nine-mark extended response questions</h1>
   <p>{lor.length} nine-mark questions marked by level, grouped by topic. Pick one to answer under timed conditions (about 13 minutes), then open the mark scheme with its levels and indicative content and decide your level.</p>
-  <h2>How they are marked</h2>
+  <h2 class="h-ico"><Icon name="check" />How they are marked</h2>
   <div class="table-wrap"><table><thead><tr><th>Level</th><th>Marks</th><th>What it takes</th></tr></thead><tbody>
     <tr><td>Level 3</td><td>7–9</td><td>A comprehensive answer that stays on the question, applies a wide range of knowledge, links the issues together and reaches a conclusion supported by judgements.</td></tr>
     <tr><td>Level 2</td><td>4–6</td><td>Focused in parts but lacking depth: a range of knowledge with some application, a conclusion that is only partly supported, a few errors or omissions.</td></tr>
     <tr><td>Level 1</td><td>1–3</td><td>Some relevant knowledge with little application to the question and no supported conclusion.</td></tr>
   </tbody></table></div>
   <p class="muted">The examiner decides the level from the whole answer, then the mark within it. The command word matters: "evaluate", "discuss" and "assess" all need both sides and a judgement. Summary written by the site from AQA's mark schemes; being checked by our tutor.</p>
-  <h2>Timed practice</h2>
+  <h2 class="h-ico"><Icon name="timer" />Timed practice</h2>
   <div class="panel">
     <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name.split(':')[0]}</button>)}</div>
     <div><button class="btn btn-accent" type="button" id="draw">Give me a question</button> <span class="muted">(random from the selected topics, or from all)</span></div>
@@ -25,7 +25,7 @@ const byTopic = allTopics.map((t) => [t, lor.filter((q) => q.topics.includes(t.s
     <div class="playbar"><span id="which"></span><span class="timer" id="timer">13:30</span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start the clock</button></div>
     <div id="card"></div>
   </div>
-  <h2>All the questions by topic</h2>
+  <h2 class="h-ico"><Icon name="pen" />All the questions by topic</h2>
   {byTopic.map(([t, qs]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({qs.length})</span></h3>
     <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>What it asks</th></tr></thead>
     <tbody>{qs.map((q) => <tr><td>{q.series}</td><td>{q.paper} Q{q.question}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{title(q)}</a></td></tr>)}</tbody></table></div></>)}

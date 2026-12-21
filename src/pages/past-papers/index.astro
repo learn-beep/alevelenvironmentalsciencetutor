@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { allPapers, OCR_MATERIALS } from '../../lib/data';
 const seriesList = [...new Set(allPapers.map((p) => p.series))];
@@ -8,7 +9,7 @@ const cell = (series, n) => allPapers.find((p) => p.series === series && String(
   <h1>AQA A-level Environmental Science past papers</h1>
   <p>Every 7447 series AQA has made public, all from AQA's own downloads. Each paper page lists every question with its topic, marks and type, and shows the questions with their mark schemes and examiner's comments.</p>
   <p><a class="btn" href={OCR_MATERIALS} rel="noopener">AQA's assessment resources</a></p>
-  <h2>A level (7447)</h2>
+  <h2 class="h-ico"><Icon name="file" />A level (7447)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Series</th><th>Paper 1</th><th>Paper 2</th></tr></thead>
     <tbody>{seriesList.map((s) => <tr><td>{s}</td>{['1', '2'].map((n) => { const p = cell(s, n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>

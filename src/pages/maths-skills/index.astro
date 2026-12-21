@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { allQuestions, topicByslug } from '../../lib/data';
 const tagged = allQuestions.filter((q) => (q.skills || []).some((s) => s.code.startsWith('MS ')) && !q.notCurrentSpec);
@@ -44,10 +45,10 @@ const ref = (q) => `${q.series.replace('June ', 'Jun ').replace('November ', 'No
   <h1>Calculations and maths skills</h1>
   <p>At least 10% of the marks in A-level Environmental Science are for mathematical skills at Level 2 or above. The specification lists the skills as MS 0.1 to MS 4.1; below is how each one is examined, and every past-paper question tagged to it ({tagged.length} question parts, {calcs.length} of them straight calculations). Set out the working: AQA's mark schemes give marks for the method, and a bare wrong answer earns nothing.</p>
   <p><a class="btn" href="/questions/type/calculations/">All calculation questions with mark schemes</a> <a class="btn" href="/questions/type/statistics/">Statistics questions</a></p>
-  <h2>The skills</h2>
+  <h2 class="h-ico"><Icon name="calculator" />The skills</h2>
   <div class="table-wrap"><table><thead><tr><th>Skill</th><th>In the specification</th><th>How it is examined</th><th>Questions</th></tr></thead>
   <tbody>{order.map((c) => <tr><td><a href={`#${c.replace(' ', '').replace('.', '-')}`}>{c}</a></td><td>{codes[c].text}</td><td>{how[c] || ''}</td><td>{codes[c].qs.length}</td></tr>)}</tbody></table></div>
   <p class="muted">Explanations written by the site from the specification's mathematical requirements and the mark schemes; being checked by our tutor.</p>
-  {order.map((c) => <section id={c.replace(' ', '').replace('.', '-')}><h2>{c}: {codes[c].text}</h2><p class="muted">{how[c]}</p>
+  {order.map((c) => <section id={c.replace(' ', '').replace('.', '-')}><h2 class="h-ico"><Icon name="calculator" />{c}: {codes[c].text}</h2><p class="muted">{how[c]}</p>
     <details class="spec-fold"><summary>{codes[c].qs.length} questions</summary><ul class="qlinks">{codes[c].qs.sort((a, b) => b.year - a.year).map((q) => <li><a href={`/questions/${q.topics[0]}/#${q.id}`}>{ref(q)}</a> <span class="muted">{q.marks} mark{q.marks === 1 ? '' : 's'} · {topicByslug.get(q.topics[0])?.name}</span></li>)}</ul></details></section>)}
 </Base>

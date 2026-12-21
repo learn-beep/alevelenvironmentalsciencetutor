@@ -6,9 +6,9 @@ import Icon from '../../components/Icon.astro';
   <h1>Mini-mock builder</h1>
   <p>Assembles a paper from real AQA questions in the shape of the exam. Each 7447 paper is 3 hours and 120 marks: about 95 marks of structured questions (short answers, data, calculations and nine-mark extended responses) and then question 11, a choice of two 25-mark essays. That is 90 seconds a mark. Structured questions are kept whole, so every part has the figure or table it needs.</p>
   <div class="panel" id="setup">
-    <h3>Paper</h3>
+    <h3 class="h-ico"><Icon name="file" />Paper</h3>
     <div class="chips" data-group="paper"><button class="chip" type="button" data-v="Paper 1" aria-pressed="true">Paper 1 (physical environment, energy, pollution)</button><button class="chip" type="button" data-v="Paper 2">Paper 2 (living environment, biological resources, sustainability)</button></div>
-    <h3>Length</h3>
+    <h3 class="h-ico"><Icon name="timer" />Length</h3>
     <div class="chips" data-group="part"><button class="chip" type="button" data-v="B" aria-pressed="true">Structured questions, about 40 marks (1 hour)</button><button class="chip" type="button" data-v="E">Essay choice only (25 marks)</button><button class="chip" type="button" data-v="full">Full paper (3 hours)</button></div>
     <p class="muted" id="shape"></p>
     <div><button class="btn btn-accent" type="button" id="build">Build my mock</button></div>

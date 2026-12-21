@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { allQuestions, topicByslug } from '../../lib/data';
 const prac = allQuestions.filter((q) => (q.features || []).includes('practical'));
@@ -29,15 +30,15 @@ const sorted = (qs) => [...qs].sort((a, b) => b.year - a.year);
   <p>Research methods (section 3.7) are examined on both papers, and at least 15% of the marks are for practical work. There is no practical endorsement or coursework in Environmental Science: the practical skills are tested in the written papers. The specification sets out six methodologies and six groups of sampling techniques; below is what each involves, what the papers ask about it, and every past-paper question tagged to it. There are {prac.length} practical and fieldwork question parts in total; <a href="/questions/type/practical-questions/">see them all with their mark schemes</a>.</p>
   <p><a class="btn" href="/questions/scientific-methodologies/">Scientific methodologies questions</a> <a class="btn" href="/questions/sampling-techniques/">Sampling techniques questions</a> <a class="btn" href="/questions/type/statistics/">Statistics questions</a></p>
   {groups.map(([h, pre, intro]) => <>
-    <h2>{h}</h2>
+    <h2 class="h-ico"><Icon name="search" />{h}</h2>
     <p>{intro}</p>
     <div class="table-wrap"><table><thead><tr><th>Skill</th><th>What it is</th><th>What the papers ask</th><th>Questions</th></tr></thead>
     <tbody>{Object.keys(how).filter((c) => c.startsWith(pre)).map((c) => <tr><td>{codes[c] ? <a href={`#${c.replace(' ', '')}`}>{c}</a> : c}</td><td>{how[c][0]}</td><td>{how[c][1]}</td><td>{codes[c]?.qs.length || 0}</td></tr>)}</tbody></table></div>
   </>)}
   <p class="muted">Descriptions written by the site from the specification and the mark schemes; being checked by our tutor.</p>
-  {Object.keys(how).filter((c) => codes[c]).map((c) => <section id={c.replace(' ', '')}><h2>{c}: {how[c][0]}</h2><p class="muted">{how[c][1]}</p>
+  {Object.keys(how).filter((c) => codes[c]).map((c) => <section id={c.replace(' ', '')}><h2 class="h-ico"><Icon name="search" />{c}: {how[c][0]}</h2><p class="muted">{how[c][1]}</p>
     <details class="spec-fold"><summary>{codes[c].qs.length} questions</summary><ul class="qlinks">{sorted(codes[c].qs).map((q) => <li><a href={`/questions/${q.topics[0]}/#${q.id}`}>{ref(q)}</a> <span class="muted">{q.marks} mark{q.marks === 1 ? '' : 's'} · {topicByslug.get(q.topics[0])?.name}</span></li>)}</ul></details></section>)}
-  <h2 id="skills">Practical skills assessed in the written papers</h2>
+  <h2 id="skills" class="h-ico"><Icon name="search" />Practical skills assessed in the written papers</h2>
   <p class="muted">The specification's practical skills (PS 1.1 to PS 4.1): planning, variables, evaluating methods and results, graphs and data processing.</p>
   {ps.map((c) => <section id={c.replace(' ', '').replace('.', '-')}><h3>{c}: {codes[c].text.length > 140 ? codes[c].text.slice(0, 137).replace(/\s+\S*$/, '') + '…' : codes[c].text}</h3>
     <details class="spec-fold"><summary>{codes[c].qs.length} questions</summary><ul class="qlinks">{sorted(codes[c].qs).map((q) => <li><a href={`/questions/${q.topics[0]}/#${q.id}`}>{ref(q)}</a> <span class="muted">{q.marks} mark{q.marks === 1 ? '' : 's'} · {topicByslug.get(q.topics[0])?.name}</span></li>)}</ul></details></section>)}

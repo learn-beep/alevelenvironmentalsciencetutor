@@ -9,7 +9,7 @@ const byTopic = allTopics.map((t) => [t, lor.filter((q) => q.topics.includes(t.s
 <Base title="Every AQA A-level Environmental Science 25-mark essay title, by topic, with a timed tool" description="All the 25-mark essay titles set on AQA Environmental Science (7447) question 11, grouped by topic, with a timed practice tool that reveals the mark scheme's indicative content and five levels." context="essays" leadLine="Essays stuck in Level 3? Message us.">
   <h1>25-mark essays</h1>
   <p>{lor.length} essay titles from question 11, grouped by topic. Each paper ends with a choice of two essays and you answer one; both titles of every pair are here. Pick one to answer under timed conditions (about 35 to 40 minutes), then open the mark scheme with its indicative content and level descriptors and decide your level.</p>
-  <h2>How they are marked</h2>
+  <h2 class="h-ico"><Icon name="pen" />How they are marked</h2>
   <div class="table-wrap"><table><thead><tr><th>Level</th><th>Marks</th><th>What it takes</th></tr></thead><tbody>
     <tr><td>Level 5</td><td>21–25</td><td>A comprehensive answer with a clear, sustained focus on the question. Accurate, detailed content from across the course, applied systematically, with conclusions fully supported by judgements.</td></tr>
     <tr><td>Level 4</td><td>16–20</td><td>Focus largely sustained; content mainly accurate and detailed, and usually applied to the question. Conclusions are supported and mostly relevant.</td></tr>
@@ -18,7 +18,7 @@ const byTopic = allTopics.map((t) => [t, lor.filter((q) => q.topics.includes(t.s
     <tr><td>Level 1</td><td>1–5</td><td>A few relevant points with little structure or connection to the question.</td></tr>
   </tbody></table></div>
   <p class="muted">The marks are split AO1 10, AO2 10 and AO3 5: knowledge, applying it to the title, and evaluation. The essay is synoptic, so the best answers bring in material from several sections of the specification and keep relating it to the wording of the title. Summary written by the site from AQA's mark schemes; being checked by our tutor.</p>
-  <h2>Timed practice</h2>
+  <h2 class="h-ico"><Icon name="pen" />Timed practice</h2>
   <div class="panel">
     <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name.split(':')[0]}</button>)}</div>
     <div><button class="btn btn-accent" type="button" id="draw">Give me a question</button> <span class="muted">(random from the selected topics, or from all)</span></div>
@@ -27,7 +27,7 @@ const byTopic = allTopics.map((t) => [t, lor.filter((q) => q.topics.includes(t.s
     <div class="playbar"><span id="which"></span><span class="timer" id="timer">37:30</span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start the clock</button></div>
     <div id="card"></div>
   </div>
-  <h2>All the questions by topic</h2>
+  <h2 class="h-ico"><Icon name="pen" />All the questions by topic</h2>
   {byTopic.map(([t, qs]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({qs.length})</span></h3>
     <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>What it asks</th></tr></thead>
     <tbody>{qs.map((q) => <tr><td>{q.series}</td><td>{q.paper} Q{q.question}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{title(q)}</a></td></tr>)}</tbody></table></div></>)}
