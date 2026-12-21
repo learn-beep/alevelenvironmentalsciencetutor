@@ -13,14 +13,6 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
 <Base title="AQA A-level Environmental Science: past-paper questions by topic, mark schemes and a tutor" context="home" leadLine="Not sure where to start? Tell us the year group and target grade and we will arrange a trial session.">
   <h1>AQA A-level Environmental Science, one topic at a time</h1>
   <p>{current.toLocaleString()} question parts from {allPapers.length} AQA Environmental Science papers, from the specimen papers to {latest}, sorted by topic, with the mark scheme and the examiner's comment one tap away. Free, no sign-up.</p>
-  <p class="muted">AQA A-level 7447. Paper 1 examines the physical environment, energy resources and pollution; Paper 2 examines the living environment, biological resources and sustainability; research methods come up on both. The June 2026 papers will be added when AQA makes them public.</p>
-
-  <div class="progress-box" id="progress" hidden>
-    <strong>Your progress</strong>
-    <dl><div><dt>Checklist ticks</dt><dd id="pr-ticks">0</dd></div><div><dt>Questions marked</dt><dd id="pr-q">0</dd></div><div><dt>Weakest topic</dt><dd id="pr-weak">—</dd></div></dl>
-    <a href="/planner/">Build a plan from these</a> · <a href="/specification/">Checklist</a>
-  </div>
-
   <nav class="tool-strip" aria-label="Key tools">
     <a href="/practice/"><Icon name="target" />Practice</a>
     <a href="/past-papers/"><Icon name="file" />Past papers</a>
@@ -28,6 +20,13 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
     <a href="/research-methods/"><Icon name="checklist" />Research methods</a>
     <a href="/maths-skills/"><Icon name="calculator" />Maths skills</a>
   </nav>
+  <p class="muted">AQA A-level 7447. Paper 1 examines the physical environment, energy resources and pollution; Paper 2 examines the living environment, biological resources and sustainability; research methods come up on both. The June 2026 papers will be added when AQA makes them public.</p>
+
+  <div class="progress-box" id="progress" hidden>
+    <strong>Your progress</strong>
+    <dl><div><dt>Checklist ticks</dt><dd id="pr-ticks">0</dd></div><div><dt>Questions marked</dt><dd id="pr-q">0</dd></div><div><dt>Weakest topic</dt><dd id="pr-weak">—</dd></div></dl>
+    <a href="/planner/">Build a plan from these</a> · <a href="/specification/">Checklist</a>
+  </div>
 
   <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder="e.g. ozone, soils, fishing, sampling, pesticides" autocomplete="off" />
