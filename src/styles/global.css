@@ -394,3 +394,13 @@ h2.strand-head.h-ico:has(+ .topic-list:not(#topic-list) [class*='badge-']) .ico,
 /* Tablets keep the phone layout (bottom bar) until there is room for the menu; small phones shorten the site name instead of pushing Search off the edge */
 @media (min-width: 48rem) and (max-width: 55.99rem) { .site-nav { display: none; } .bottom-bar { display: grid; } body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px)); } .search-toggle .lbl { display: inline; } }
 @media (max-width: 30rem) { .brand { min-width: 0; overflow: hidden; flex: 0 1 auto; } .brand span { overflow: hidden; text-overflow: ellipsis; } .board-switch, .search-toggle { flex: none; } }
+
+/* Biology promos (matchers and group classes): board home pages, tutor page and thank-you page only */
+.promo-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 48rem) { .promo-grid { grid-template-columns: 1fr 1fr; } }
+.promo { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: .5rem; padding: 1rem; }
+.promo h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.promo p { margin: 0 0 .5rem; }
+.promo .btn-row { margin: .5rem 0; }
+.promo-line { margin: .75rem 0; }
+@media print { .promo-grid, .promo-line { display: none !important; } }
