@@ -6,7 +6,7 @@ export function getStaticPaths() {
 }
 const { deck } = Astro.props;
 ---
-<Base title={`${deck.name}: key terms flashcards for AQA A-level Environmental Science`} description={`${deck.terms.length} key terms for ${deck.name.toLowerCase()} as flip cards, with a precise definition and a note on how each is examined.`} context={`terms:${deck.topic}`} leadLine="Definitions fine but the data questions slipping? Message us.">
+<Base title={`${deck.name}: AQA A-level Environmental Science flashcards`} description={`${deck.terms.length} key terms for ${deck.name.toLowerCase()} as flip cards, with a precise definition and a note on how each is examined.`} context={`terms:${deck.topic}`} leadLine="Definitions fine but the data questions slipping? Message us.">
   <h1>{deck.name}: key terms</h1>
   <p>{deck.terms.length} terms. Say the definition out loud, tap to check, then say whether you knew it. <a href={`/questions/${deck.topic}/`}>Back to the topic</a></p>
   {deck.checked === false && <p class="muted small-text">These cards were written by the site from the specification and are being checked by our tutor; <a href="/report/">tell us</a> if you spot an error.</p>}
